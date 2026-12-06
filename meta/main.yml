@@ -7,30 +7,35 @@ galaxy_info:
     - MIT
   min_ansible_version: 2.0
   platforms:
-    - name: Archlinux
+    - name: Alpine
+      versions:
+        - all
+    - name: ArchLinux
       versions:
         - all
     - name: Debian
       versions:
-        - buster
-        - stretch
+        - bookworm
+        - trixie
     - name: EL
       versions:
-        - 7
-        - 8
+        - '10'
+        - '9'
     - name: Fedora
       versions:
-        - 31
-        - 32
+        - all
+    - name: Kali
+      versions:
+        - all
     - name: Ubuntu
       versions:
-        - bionic
-        - focal
-        - xenial
+        - jammy
+        - noble
+        - resolute
   galaxy_tags:
     - development
   role_name: node_exporter
-
+  namespace: andrewrothstein
 dependencies:
   - role: andrewrothstein.prometheus-installer
     version: v2.1.1
