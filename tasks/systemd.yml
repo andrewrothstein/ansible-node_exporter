@@ -1,13 +1,16 @@
 ---
-- include_role:
+- name: Creating node_exporter systemd service
+  ansible.builtin.include_role:
     name: andrewrothstein.systemd_service
   vars:
-    systemd_service_activate: '{{ node_exporter_activate }}'
     systemd_service_def:
       name: node_exporter
       description: Prometheus node_exporter
-      exe: /usr/local/bin/node_exporter
-      args: '$NODE_EXPORTER_ARGS'
+      activate: '{{ node_exporter_activate | bool }}'
+      enabled: '{{ node_exporter_activate | bool }}'
+      start:
+        exe: /usr/local/bin/node_exporter
+        args: '$NODE_EXPORTER_ARGS'
       env:
         dir: /etc/node_exporter
         filename: env

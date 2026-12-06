@@ -1,6 +1,6 @@
 andrewrothstein.node_exporter
 =========
-[![Build Status](https://travis-ci.org/andrewrothstein/ansible-node_exporter.svg?branch=master)](https://travis-ci.org/andrewrothstein/ansible-node_exporter)
+[![Build Status](https://github.com/andrewrothstein/ansible-node_exporter/actions/workflows/build.yml/badge.svg)](https://github.com/andrewrothstein/ansible-node_exporter/actions/workflows/build.yml)
 
 Installs and configures the Prometheus node_exporter
 
@@ -17,7 +17,7 @@ See [defaults/main.yml](defaults/main.yml)
 Dependencies
 ------------
 
-See [meta/main.yml](meta/main.yml)
+See [meta/requirements.yml](meta/requirements.yml)
 
 Example Playbook
 ----------------

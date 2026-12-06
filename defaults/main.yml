@@ -1,6 +1,6 @@
 ---
 # defaults file for node_exporter
-node_exporter_ver: 1.0.1
+node_exporter_ver: 1.13.1
 
-node_exporter_activate: True
+node_exporter_activate: true
 node_exporter_args: ''

@@ -3,13 +3,9 @@ galaxy_info:
   author: Andrew Rothstein
   description: installs and configures the prometheus node_exporter
   company: BlackRock Financial Management
-  license:
-    - MIT
-  min_ansible_version: 2.0
+  license: MIT
+  min_ansible_version: '2.0'
   platforms:
-    - name: Alpine
-      versions:
-        - all
     - name: ArchLinux
       versions:
         - all
@@ -36,11 +32,4 @@ galaxy_info:
     - development
   role_name: node_exporter
   namespace: andrewrothstein
-dependencies:
-  - role: andrewrothstein.prometheus-installer
-    version: v2.1.1
-    prometheus_installer_versions:
-      - name: node_exporter
-        version: '{{ node_exporter_ver }}'
-  - role: andrewrothstein.systemd_service
-    version: v1.1.0
+dependencies: []
