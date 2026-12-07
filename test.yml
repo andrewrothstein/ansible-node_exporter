@@ -1,5 +1,25 @@
 ---
-- hosts: all
-  roles:
-  - role: '{{ playbook_dir }}'
-    node_exporter_activate: False
+- name: Testing andrewrothstein.node_exporter
+  hosts: all
+  vars:
+    # test containers do not run systemd, so the unit is written but not started
+    node_exporter_activate: false
+  tasks:
+    # test container images ship without systemd, so its unit dir is absent
+    - name: Mkdir /etc/systemd/system
+      become: true
+      become_user: root
+      ansible.builtin.file:
+        path: /etc/systemd/system
+        state: directory
+        mode: '755'
+    - name: Installing andrewrothstein.node_exporter
+      ansible.builtin.include_role:
+        name: '{{ playbook_dir }}'
+    - name: Executing 'node_exporter --version'
+      ansible.builtin.command: /usr/local/bin/node_exporter --version
+      changed_when: false
+      register: node_exporter_test_output
+    - name: Output from 'node_exporter --version'
+      ansible.builtin.debug:
+        msg: '{{ node_exporter_test_output.stdout }}'

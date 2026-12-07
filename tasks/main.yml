@@ -1,15 +1,22 @@
 ---
-- name: resolve platform specific vars
-  include_vars: '{{ item }}'
+- name: Resolve platform specific vars
+  ansible.builtin.include_vars: '{{ item }}'
   with_first_found:
     - files:
-        - '{{ ansible_distribution }}-{{ ansible_distribution_release }}.yml'
-        - '{{ ansible_distribution }}.yml'
-        - '{{ ansible_os_family }}.yml'
+        - '{{ ansible_facts["distribution"] }}-{{ ansible_facts["distribution_release"] }}.yml'
+        - '{{ ansible_facts["distribution"] }}.yml'
+        - '{{ ansible_facts["os_family"] }}.yml'
       skip: true
       paths:
         - '{{ role_path }}/vars'
-- name: configure service process supervisor...
-  include_tasks: '{{ node_exporter_service_supervisor | default("systemd") }}.yml'
+- name: Installing node_exporter
+  ansible.builtin.include_role:
+    name: andrewrothstein.prometheus_installer
+  vars:
+    prometheus_installer_versions:
+      - name: node_exporter
+        version: '{{ node_exporter_ver }}'
+- name: Configure service process supervisor...
+  ansible.builtin.include_tasks: '{{ node_exporter_service_supervisor | default("systemd") }}.yml'
   tags:
     - systemd
